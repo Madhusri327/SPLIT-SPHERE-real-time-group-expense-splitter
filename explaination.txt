@@ -1,0 +1,103 @@
+Slide 1 — SplitSphere
+A Group Expense Sharing App
+
+Full-stack web application
+Helps groups track shared expenses and settle balances
+Built with Python, SQLite, HTML, CSS, and JavaScript
+What to say: “SplitSphere makes it easier for friends, roommates, or travel groups to manage shared spending.”
+
+Slide 2 — The Problem
+People often take turns paying for group expenses.
+It can be difficult to remember who paid and who owes money.
+Calculations can become confusing as more expenses are added.
+What to say: “The project addresses the manual work and confusion involved in splitting group expenses.”
+
+Slide 3 — Project Objectives
+Create groups and add members.
+Record an expense and identify who paid.
+Split each expense equally among the group’s current members.
+Display balances and suggest repayments.
+Save group data between app restarts.
+
+
+Slide 4 — What I Implemented
+Group creation and member management
+Expense recording with description, amount, and payer
+Equal expense splitting
+Per-member balance calculations
+Suggested payments to settle balances
+Responsive dashboard with automatic updates
+What to say: “I implemented the complete flow, from creating a group to viewing suggested repayments.”
+
+Slide 5 — Technology and Architecture
+Frontend: HTML, CSS, JavaScript
+Backend: Python HTTP server and JSON API
+Database: SQLite
+Communication: Browser sends requests to Python; Python reads and updates the database.
+Updates: The dashboard checks for changes every five seconds.
+Architecture:
+Browser UI → Python API → SQLite database
+
+What to say: “The frontend handles user interaction, while the Python backend validates requests and performs the expense calculations.”
+
+Slide 6 — How Expense Splitting Works
+Store amounts in integer cents to avoid floating-point currency errors.
+Divide the amount evenly among members in the group at the time the expense is added.
+Distribute any leftover cents deterministically.
+Example:
+$10.01 ÷ 2 people = $5.01 + $5.00
+
+What to say: “Using cents helps keep the split accurate. If the division leaves an extra cent, the app assigns it consistently.”
+
+Slide 7 — Balance and Settlement Algorithms
+Balance calculation
+
+Add the full expense to the payer’s balance.
+Subtract each member’s share from their balance.
+Positive balance: should receive money.
+Negative balance: owes money.
+Settlement suggestions
+
+Match someone who owes money with someone who should receive money.
+Suggest a payment for the smaller outstanding balance.
+Repeat until the balances are settled.
+What to say: “The settlement algorithm simplifies the debts into direct suggested payments. It reduces unnecessary back-and-forth, but doesn’t guarantee the fewest possible payments for every group.”
+
+Slide 8 — Example Walkthrough
+Create a group called Weekend Trip.
+Add Alex and Jo.
+Alex records a $10.01 dinner expense.
+The app splits the expense between them.
+The dashboard shows their balances and suggests Jo pay Alex $5.00.
+What to say: “This example shows the main user journey and how an expense turns into a settlement suggestion.”
+
+Slide 9 — How to Run the Project
+Requirements: Python installed. No third-party Python packages are needed.
+
+Open PowerShell in the project folder.
+Start the server:.\.venv\Scripts\python.exe app.py
+
+Open this address in a browser:
+Create a group, add members, and record an expense.
+To stop the server, press Ctrl+C in PowerShell.
+What to say: “The Python server hosts the app locally. SQLite stores the data in the project’s instance folder.”
+
+Slide 10 — Limitations and Future Enhancements
+Current scope
+
+Expenses are split equally.
+The dashboard refreshes periodically rather than instantly.
+The app does not currently have user accounts or authentication.
+Possible future improvements
+
+Custom amounts or percentage-based splits
+User accounts and group invitations 
+Multiple currencies
+Instant updates using WebSockets
+Exportable expense reports
+What to say: “These are possible next steps; they are not features in the current implementation.”
+
+
+
+SplitSphere provides a simple way to track group spending, calculate balances accurately, and suggest how members can settle up. Building it helped me connect a browser interface, a Python backend, a database, and practical financial calculations.”
+
